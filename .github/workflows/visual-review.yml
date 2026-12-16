@@ -25,6 +25,7 @@ jobs:
       - name: Review the public demo in clean browser contexts
         env:
           SCREENSHOT_PREVIEWS: 'true'
+          CHECK_LIVE: 'true'
         run: |
           python3 -m http.server 4173 --bind 127.0.0.1 --directory dist &
           server=$!

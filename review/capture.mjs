@@ -1,6 +1,6 @@
 // This script captures the public prototype from a clean browser context.
 // Run node build.mjs first. Serve dist/ at 127.0.0.1:4173.
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { chromium } from 'playwright';
 
 const out = 'screenshots';
@@ -26,10 +26,11 @@ async function capture(page, name, fullPage = false) {
       images: images.length
     };
   });
-  await page.screenshot({ path: out + '/' + name + '.png', fullPage, animations:'disabled' });
+  const png = await page.screenshot({ path: out + '/' + name + '.png', fullPage, animations:'disabled' });
   report.push({ name, ...layout });
   if (process.env.SCREENSHOT_PREVIEWS === 'true') await preview(page, name);
   if (layout.overflow > 1) errors.push(name + ': horizontal overflow');
+  return png;
 }
 
 // Some review clients can read job logs but cannot unpack the PNG artifact.
@@ -83,8 +84,37 @@ async function captureWidth(width, height) {
   await page.close();
 }
 
+// Compare a clean visit to Netlify with the exact branch build. Differences are
+// expected when reviewing unpublished work, so they do not block the review.
+async function checkProduction(width, height) {
+  const page = await browser.newPage({ viewport:{ width, height }, locale:'nb-NO' });
+  page.setDefaultTimeout(15000);
+  try {
+    const response = await page.goto('https://designsystemet-prototype.netlify.app/');
+    if (!response.ok()) throw Error('HTTP ' + response.status());
+    await page.locator('.home h1').waitFor();
+    const image = await capture(page, 'netlify-' + width, true);
+    if (width === 1440 || width === 390) {
+      const local = await readFile(out + '/home-' + width + '.png');
+      console.log('Identical home PNG at ' + width + 'px: ' + image.equals(local));
+    }
+    if (width === 1440) {
+      await page.locator('.hero [data-do=builder]').click();
+      await page.locator('.editor').waitFor();
+      await capture(page, 'netlify-builder');
+    }
+  } catch (error) {
+    errors.push('Netlify ' + width + ': ' + error.message);
+  } finally {
+    await page.close();
+  }
+}
+
 try {
   for (const size of [[1440,1000],[390,844],[820,1180]]) await captureWidth(...size);
+  if (process.env.CHECK_LIVE === 'true') {
+    for (const size of [[1440,1000],[390,844],[1920,1080]]) await checkProduction(...size);
+  }
 } finally {
   await browser.close();
   await writeFile(out + '/report.json', JSON.stringify({ report, errors }, null, 2));

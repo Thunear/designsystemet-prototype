@@ -1,0 +1,41 @@
+name: Visual review
+
+on:
+  push:
+    branches: [visual-review]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  screenshots:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Build the static prototype
+        run: node test.mjs && node build.mjs
+      - name: Set up Chromium
+        run: |
+          npm install --no-save --package-lock=false --ignore-scripts playwright@1.66.0
+          npx playwright install --with-deps chromium --only-shell
+      - name: Review the public demo in clean browser contexts
+        env:
+          SCREENSHOT_PREVIEWS: 'true'
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 --directory dist &
+          server=$!
+          trap 'kill "$server"' EXIT
+          curl --retry 5 --retry-connrefused --silent --fail http://127.0.0.1:4173/ -o /dev/null
+          node review/capture.mjs
+      - name: Keep the screenshots and measurements for three days
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: prototype-screenshots
+          path: screenshots/
+          retention-days: 3
+          if-no-files-found: warn

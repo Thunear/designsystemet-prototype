@@ -1,0 +1,42 @@
+/* Shared footer proportions and marks, scoped to this prototype. */
+#ds-app .site-footer {
+  --footer-text:#fff;
+  --footer-muted:#e0e3e8;
+  color:var(--footer-muted);
+  background:#24272b;
+  font:400 1.125rem/1.5 var(--ui);
+  overflow-wrap:anywhere;
+
+  .footer-columns, .footer-bottom > div {
+    display:flex; flex-wrap:wrap; width:min(90%,81.25rem); margin-inline:auto;
+  }
+  .footer-columns { justify-content:space-between; gap:2.5rem; padding-block:4rem 3.125rem; }
+  .footer-columns > div { max-width:100%; min-width:0; }
+  .footer-columns p { max-width:23.125rem; line-height:1.65; margin-top:.8rem; }
+  .footer-mark { max-width:100%; height:auto; color:var(--footer-text); }
+  .footer-columns h2 { margin-bottom:1rem; font:600 1.25rem/1.35 var(--ui); letter-spacing:-.015em; color:var(--footer-text); }
+  p { font-size:1rem; }
+  ul { display:grid; gap:1.25rem; list-style:none; padding:0; }
+  a, button {
+    display:inline-flex; align-items:center; gap:.5rem; text-align:left; max-width:100%;
+    text-decoration:underline; text-underline-offset:.22em; vertical-align:middle; font:inherit;
+  }
+  :is(a,button):hover { color:var(--footer-text); text-decoration-thickness:2px; }
+  :focus-visible { outline-color:#ffdf51; box-shadow:none; }
+  .contact-mark { width:1.5rem; height:1.5rem; }
+  .footer-bottom { background:#15171a; }
+  .footer-bottom > div { align-items:center; gap:1.4rem; padding-block:1.3125rem; }
+  .footer-bottom p { border-right:1px solid #6e7279; padding-right:1.4rem; }
+  .dpg-badge { width:3.75rem; height:auto; }
+  @container site (max-width:68rem) {
+    .footer-columns { justify-content:flex-start; column-gap:10%; }
+    .footer-columns > div:first-child { width:100%; }
+  }
+  @container site (max-width:43rem) {
+    .footer-columns { flex-direction:column; padding-block:2.5rem; }
+    .footer-bottom > div { gap:.85rem; }
+    .footer-bottom p { padding-right:.85rem; }
+  }
+}
+#ds-app .home.night .site-footer { background:#1a1e24; }
+#ds-app .home.night .footer-bottom { background:#12151a; }

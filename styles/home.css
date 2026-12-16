@@ -28,7 +28,9 @@ body { margin: 0; }
   .sr { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; white-space: nowrap; }
   .icon-button { width: 2.4rem; height: 2.4rem; border-radius: .4rem; display: inline-grid; place-items: center; flex: none; }
   .icon-button:hover:not(:disabled) { background: #8296ac22; }
-  .wordmark { display: inline-flex; gap: .5rem; align-items: center; font: 600 1.38rem/1.1 var(--ui); text-decoration: none; letter-spacing: -.04em; }
+  .wordmark { display:inline-flex; align-items:center; text-decoration:none; flex:none; }
+  .wordmark .full-mark { width:12.65rem; height:auto; }
+  .wordmark .symbol { display:none; }
   .actions { display: flex; gap: .85em; flex-wrap: wrap; align-items: center; }
   .action { display: inline-flex; align-items: center; justify-content: center; gap: .55em; font-size: .94em; font-weight: 550; min-height: calc(3em * var(--space,1)); line-height: 1.25; padding: .75em 1.25em; border-radius: var(--round,6px); text-decoration: none; }
   .primary { background: var(--accent,#0062ba); color: var(--contrast,#fff); }
@@ -111,8 +113,4 @@ body { margin: 0; }
   .pattern-sample i { background:#ff9241; border-radius:100% 0 0 0; width:100%; aspect-ratio:1; }
   .pattern-sample i:nth-child(3n) { border-radius:50%; background:#ffca4c; }
   .pattern-sample i:nth-child(even) { rotate:180deg; background:#973f65; }
-  .start { background:var(--hero); padding:4.5em 0; text-align:center; }
-  .start p { margin:1em auto 1.5em; }
-  .start .actions { justify-content:center; }
-  footer { min-height:7rem; display:flex; align-items:center; justify-content:space-between; }
 }

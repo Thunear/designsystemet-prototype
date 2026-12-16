@@ -43,7 +43,9 @@ const copy = value => JSON.parse(JSON.stringify(value));
 const state = {
   id: 'digdir', themes: copy(presets), dark: false, editing: false,
   panel: 'colors', view: 'page', phone: false, color: null, collapsed: false,
-  primary: 'accent', mobileEditor: false, menu: false, language: 'nb'
+  primary: 'accent', mobileEditor: false, menu: false, language: 'nb', remember: true,
+  allExamples: false, audience: 'leaders',
+  estimate: { solutions: 4, people: 2, usage: 'own' }
 };
 const current = () => state.themes[state.id];
 const isHex = value => typeof value === 'string' && /^#[a-f\d]{6}$/i.test(value);
@@ -73,6 +75,10 @@ function restore() {
   try {
     const stored = JSON.parse(localStorage.getItem(storageKey));
     if (!stored) return;
+    if (stored.remember === false) {
+      state.remember = false;
+      return;
+    }
     for (const id of Object.keys(presets)) {
       if (stored.themes?.[id]) state.themes[id] = readTheme(stored.themes[id], presets[id]);
     }
@@ -83,8 +89,13 @@ function restore() {
 }
 function persist() {
   const {id, themes, dark, language} = state;
-  try { localStorage.setItem(storageKey, JSON.stringify({ id, themes, dark, language })); }
-  catch { /* The current session stays usable without persistent storage. */ }
+  try {
+    const saved = state.remember ? { id, themes, dark, language } : { remember: false };
+    localStorage.setItem(storageKey, JSON.stringify(saved));
+    return true;
+  } catch {
+    return false; // The session still works if the browser blocks storage.
+  }
 }
 
 // Local approximation for layout review. Substitute the official palette generator in production.

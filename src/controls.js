@@ -134,7 +134,7 @@ function builder() {
   const collapsed = state.collapsed ? 'is-collapsed' : '';
   return `<div class="editor ${open} ${collapsed}">
     <header class="appbar">
-      ${wordmark()}<span class="crumb">/ &nbsp; Temabygger</span>
+      ${wordmark(true)}<span class="crumb">/ &nbsp; Temabygger</span>
       <div class="theme-dropdown">${emblem(state.id)}${selectControl('Velg tema','theme',themes,state.id)}</div>
       <div class="editor-end">
         ${iconButton('undo','Angre','undo',timeline().past.length?'':'disabled')}

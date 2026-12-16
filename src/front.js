@@ -6,9 +6,6 @@ function iconButton(action, label, glyph, attrs = '') {
 function external(url, label, cls='') {
   return `<a class="${cls}" href="${url}" target="_blank" rel="noopener noreferrer">${label}</a>`;
 }
-function wordmark() {
-  return `<a class="wordmark" data-do="home" href="#forside">${logo()}Designsystemet</a>`;
-}
 function siteHeader() {
   const base = t(docs,'https://designsystemet.no/en');
   const menu = [
@@ -110,15 +107,16 @@ function homepage(inPreview=false) {
     </div>
     ${themesPanel()}
     ${modularSection()}
-    <section class="start" id="kom-i-gang" tabindex="-1"><div class="wrap">
-      <h2>${t('Kom i gang med ditt designsystem','Get started with your design system')}</h2>
-      <p>${t('Velg hvor du vil begynne.','Choose where you want to start.')}</p>
-      <div class="actions">
-        <button data-do="builder" class="action primary">${label}</button>
-        ${external(t(docs,'https://designsystemet.no/en')+'/fundamentals',t('Les dokumentasjonen','Read the documentation'),'action secondary')}
-      </div>
-    </div></section>
-    <footer class="wrap">${wordmark()}${external('https://github.com/digdir/designsystemet','GitHub')}</footer>
+    <div class="sections wrap">
+      ${firstSteps()}
+      ${responsibilities()}
+      ${aiSection()}
+      ${examplesSection()}
+      ${benefitsSection()}
+      ${newsSection()}
+      ${community()}
+    </div>
+    ${siteFooter()}
     ${inPreview ? '' : '<span class="sr" role="status" id="theme-announcement"></span>'}
   </div>`;
 }

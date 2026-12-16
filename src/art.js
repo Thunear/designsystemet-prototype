@@ -1,5 +1,6 @@
 // Small line icons share a 24-unit grid, independent of the theme.
 const icons = {
+  arrow: 'M3 12h18m-7-7 7 7-7 7',
   moon: 'M21 13a9 9 0 1 1-10-10 7 7 0 0 0 10 10Z',
   sun: 'M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0',
   language: 'M2 5h12M8 2v3M12 5Q11 13 3 17M5 8q1 4 6 7m1 6 5-12 5 12m-8-4h6',
@@ -19,15 +20,6 @@ const icons = {
 function icon(name, size=20) {
   return `<svg class="ds-icon" width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true"
     fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${icons[name]}"/></svg>`;
-}
-function logo() {
-  return `<svg viewBox="0 0 36 36" width="34" height="34" aria-hidden="true">
-    <g transform="translate(18 18) rotate(45)">
-      <rect x="-12.5" y="-12.5" width="12" height="12" rx="1.3" fill="#f45f63"/>
-      <rect x=".5" y="-12.5" width="12" height="12" rx="1.3" fill="#1e98f5"/>
-      <rect x="-12.5" y=".5" width="12" height="12" rx="1.3" fill="#efb22c"/>
-      <rect x=".5" y=".5" width="12" height="12" rx="1.3" fill="#616976"/>
-    </g></svg>`;
 }
 function emblem(id) {
   if (id === 'digdir') return logo();

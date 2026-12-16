@@ -32,8 +32,7 @@
   }
   @container site (max-width: 43rem) {
     .masthead { min-height:4rem; gap:.4rem; }
-    .wordmark { font-size:1.1rem; gap:.35rem; }
-    .wordmark svg { width:1.6rem; height:1.6rem; }
+    .masthead .full-mark { width:min(45cqw,10rem); }
     .utility { gap:.6rem; }
     .language { font-size:0; width:1.35rem; }
     .mobile-menu { font-size:0; width:1.65rem; }
@@ -50,13 +49,10 @@
     .tile { min-height:13em; font-size:.92em; }
     .tiles { gap:.72em; }
     .modules p { font-size:1em; }
-    .start { padding-block:3em; }
-    .start .actions { flex-direction:column; }
     .home .switcher h2 { font-size:1.4em; }
   }
   @container site (max-width: 22rem) {
     .utility { gap:.1rem; }
-    .masthead .wordmark { font-size:.96rem; }
     .tiles { grid-template-columns:1fr; }
     .tile:nth-child(odd) { top:0; }
     .choice { overflow-wrap:anywhere; }

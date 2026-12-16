@@ -27,8 +27,7 @@
   .editor { height:100dvh; min-height:24rem; display:grid; grid-template-rows:4rem minmax(0,1fr); font:400 .95rem/1.45 var(--ui); }
   .appbar,.editor-end,.theme-dropdown,.toolbar,.toolbar-end,.main-color,.select-box,.detail-heading,.font-row,.size-row { display:flex; align-items:center; }
   .appbar { border-bottom:1px solid var(--edge); padding:0 1.25rem; gap:1rem; }
-  .appbar .wordmark { font-size:1.08rem; }
-  .appbar .wordmark svg { width:1.65rem; }
+  .appbar .full-mark { width:10.25rem; height:auto; }
   .crumb { color:#425161; border-right:1px solid var(--edge); padding-right:1rem; }
   .editor-end, .toolbar-end { margin-left:auto; gap:.5rem; }
   .docs { font-size:.89rem; margin-inline:1rem; text-decoration:none; }
@@ -97,7 +96,8 @@
   @container workbench (max-width:54rem) {
     .editor, .editor.is-collapsed { grid-template-rows:3.6rem minmax(0,1fr); }
     .editor .workspace, .editor.is-collapsed .workspace { grid-template-columns:minmax(0,1fr); }
-    .appbar .wordmark { font-size:0; gap:0; }
+    .appbar .full-mark { display:none; }
+    .appbar .wordmark .symbol { display:block; width:1.65rem; height:auto; }
     .editor .mobile-only { display:flex; }
     .editor .rail, .editor .inspector, .editor.mobile-edit .work-area, .editor [data-do=collapse] { display:none; }
     .editor.mobile-edit .workspace { grid-template-columns:5rem minmax(0,1fr); }

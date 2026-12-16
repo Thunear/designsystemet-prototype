@@ -28,6 +28,7 @@ function render({resetPanel=false, resetCanvas=false}={}) {
     find('main').style.cssText = variableText(current(), state.dark);
   }
   root.lang = state.editing ? 'nb' : state.language;
+  document.documentElement.lang = root.lang;
   if (sameAction || sameField) find(sameAction || sameField)?.focus({preventScroll:true});
 }
 function toSection(selector) {
@@ -96,6 +97,26 @@ function handleClick(event) {
       state.menu=false;
       render();
       toSection(action==='start'?'#kom-i-gang':'#byggeklosser');
+      return;
+    case 'examples': {
+      state.allExamples = !state.allExamples;
+      const list = find('#case-list');
+      list.className = state.allExamples ? 'three-up' : 'two-up';
+      list.lastElementChild.hidden = !state.allExamples;
+      button.setAttribute('aria-expanded',String(state.allExamples));
+      button.querySelector("span").textContent = state.allExamples ? t('Vis færre','Show fewer') : t('Vis alle tre','Show all three');
+      return;
+    }
+    case 'storage': storageDialog(); return;
+    case 'toggle-storage':
+      state.remember = !state.remember;
+      if (!persist()) {
+        state.remember = !state.remember;
+        openDialog(t('Lokal lagring','Local storage'), t('Nettleseren blokkerer lagring.','This browser blocks storage.'));
+        return;
+      }
+      dialog.close();
+      toast(state.remember ? t('Innstillingene er lagret.','Settings saved.') : t('Lagring er slått av.','Storage disabled.'));
       return;
     case 'block': blockDetails(id); return;
     case 'panel':
@@ -167,6 +188,7 @@ root.addEventListener('keydown',event=>{
 });
 root.addEventListener('input',event=>{
   const input = event.target;
+  if (input.dataset.calc) return updateCalculator(input);
   const field = input.dataset.field;
   if (!['color','hex','radius','spacing','size'].includes(field)) return;
   const colorField = field==='color'||field==='hex';
@@ -204,6 +226,11 @@ root.addEventListener('change',event=>{
   const input=event.target;
   const field=input.dataset.field;
   delete input.dataset.editing;
+  if (field==='audience') {
+    state.audience=input.value;
+    const cards = input.closest('.benefits').querySelector('.three-up');
+    cards.innerHTML = benefitCards(benefitsByRole()[state.audience]);
+  }
   if (field==='theme') chooseTheme(input.value);
   if (field==='view') chooseView(input.value);
   if (field==='primary') { state.primary=input.value; render(); }

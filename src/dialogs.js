@@ -3,8 +3,9 @@ const root = document.getElementById('ds-app');
 const dialog = document.getElementById('ds-dialog');
 const find = selector => root.querySelector(selector);
 function openDialog(title, content) {
+  dialog.lang = state.editing && state.view !== 'page' ? 'nb' : state.language;
   dialog.innerHTML = `<div class="between"><h2 id="ds-dialog-title">${title}</h2>
-    ${iconButton('close','Lukk','close')}</div>${content}`;
+    ${iconButton('close',dialog.lang==='en'?'Close':'Lukk','close')}</div>${content}`;
   if (!dialog.open) dialog.showModal();
 }
 function blockDetails(id) {
